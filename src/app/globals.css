@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+/* ===============================
+   ROOT THEME
+================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050505;
+  --foreground: #eaeaea;
+
+  --primary: #6366f1; /* indigo */
+  --secondary: #ec4899; /* pink */
+  --accent: #22d3ee; /* cyan */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===============================
+   BASE
+================================ */
+html,
+body {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background: radial-gradient(
+      circle at top left,
+      rgba(99, 102, 241, 0.15),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(236, 72, 153, 0.15),
+      transparent 40%
+    ),
+    var(--background);
+
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ===============================
+   SCROLLBAR (PREMIUM)
+================================ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    var(--primary),
+    var(--secondary)
+  );
+  border-radius: 20px;
+}
+
+/* ===============================
+   TEXT SELECTION
+================================ */
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* ===============================
+   GLASSMORPHISM UTILITY
+================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+
+  -webkit-backdrop-filter: blur(16px); /* Safari / iOS */
+  backdrop-filter: blur(16px);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+
+
+/* ===============================
+   GLOW UTILITIES
+================================ */
+.glow {
+  box-shadow:
+    0 0 40px rgba(99, 102, 241, 0.35),
+    inset 0 0 20px rgba(99, 102, 241, 0.25);
+}
+
+/* ===============================
+  /* ===============================
+   ANIMATIONS
+================================ */
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* ===============================
+   GLOW EFFECT
+================================ */
+
+.glow {
+  box-shadow:
+    0 0 40px rgba(99, 102, 241, 0.35),
+    inset 0 0 20px rgba(99, 102, 241, 0.25);
+}
+
+/* ===============================
+   FLOAT UTILITY
+================================ */
+
+.float {
+  animation: float 6s ease-in-out infinite;
 }
